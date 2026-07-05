@@ -1,0 +1,35 @@
+import React from 'react';
+
+// Simple SVG donut ring showing `value`/`total` with a gradient stroke.
+export function DonutRing({ value = 0, total = 0, size = 120, stroke = 12, label, centerLabel }) {
+  const radius = (size - stroke) / 2;
+  const circumference = 2 * Math.PI * radius;
+  const pct = total > 0 ? Math.min(1, value / total) : 0;
+  const offset = circumference * (1 - pct);
+  const gradId = 'donutGrad';
+
+  return (
+    <div className="donut-wrap">
+      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
+        <defs>
+          <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="var(--accent-1)" />
+            <stop offset="100%" stopColor="var(--accent-2)" />
+          </linearGradient>
+        </defs>
+        <circle cx={size / 2} cy={size / 2} r={radius} stroke="var(--ring-track)" strokeWidth={stroke} fill="none" />
+        <circle
+          cx={size / 2} cy={size / 2} r={radius}
+          stroke={`url(#${gradId})`} strokeWidth={stroke} fill="none"
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          strokeDashoffset={offset}
+          transform={`rotate(-90 ${size / 2} ${size / 2})`}
+          className="donut-arc"
+        />
+        <text x="50%" y="48%" textAnchor="middle" className="donut-num" dy="0.35em">{centerLabel ?? `${value}/${total}`}</text>
+      </svg>
+      {label && <div className="donut-label">{label}</div>}
+    </div>
+  );
+}
