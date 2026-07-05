@@ -4,3 +4,7 @@ dist/
 .env
 # live user data
 server/studyflash.db*
+
+CLAUDE.md
+UPGRADE_PROMPT.md
+*.timestamp-*.mjs
