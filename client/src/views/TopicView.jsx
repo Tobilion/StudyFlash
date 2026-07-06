@@ -45,7 +45,7 @@ export function TopicView({ path, topic, go, online }) {
   const visibleCards = leechFilter ? (cards || []).filter((c) => (c.fail_count || 0) >= LEECH_THRESHOLD) : cards;
 
   return (
-    <div>
+    <div className="fade-up-item">
       <Breadcrumb path={path} go={go} topic={topic} />
       <div className="toolbar" style={{ justifyContent: 'space-between' }}>
         <h2 style={{ margin: 0 }}>{topic.name}</h2>

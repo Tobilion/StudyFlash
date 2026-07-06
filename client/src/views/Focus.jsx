@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { api, isOnline, getOfflineSnapshot } from '../api.js';
 import { DonutRing } from '../components/DonutRing.jsx';
+import { MagneticButton } from '../components/MagneticButton.jsx';
 
 const fmt = (sec) => `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
 
@@ -100,30 +101,41 @@ export function Focus({ online }) {
   const elapsed = totalSec - remaining;
 
   return (
-    <div>
+    <div className="fade-up-item">
       <div className="toolbar" style={{ justifyContent: 'space-between' }}>
-        <h2 style={{ margin: 0 }}>Focus</h2>
-        <span className="sub" style={{ color: 'var(--muted)' }}>{cycles} work session{cycles === 1 ? '' : 's'} completed today</span>
+        <div>
+          <span className="section-label">Timer</span>
+          <h2 style={{ margin: 0 }}>Focus</h2>
+        </div>
+        <span className="sub" style={{ color: 'var(--muted)', fontSize: '0.8rem' }}>{cycles} session{cycles === 1 ? '' : 's'} completed today</span>
       </div>
 
-      {note && <p className="empty" style={{ padding: '8px 0' }}>{note}</p>}
+      {note && <p className="empty" style={{ padding: '8px 0', color: 'var(--danger)' }}>{note}</p>}
 
       <div className="focus-ring-wrap">
         <DonutRing
           value={elapsed}
           total={totalSec}
           size={240}
-          stroke={18}
+          stroke={12}
           centerLabel={fmt(Math.max(0, remaining))}
-          label={kind === 'work' ? '🎯 Focus' : '☕ Break'}
+          label={kind === 'work' ? '🎯 Focus session' : '☕ Break time'}
         />
       </div>
 
       <div className="rating-row">
-        {!running
-          ? <button onClick={start}>{elapsed > 0 ? 'Resume' : 'Start'}</button>
-          : <button className="secondary" onClick={pause}>Pause</button>}
-        <button className="secondary" onClick={skip}>Skip {kind === 'work' ? 'to break' : 'to focus'}</button>
+        {!running ? (
+          <MagneticButton onClick={start}>
+            {elapsed > 0 ? 'Resume' : 'Start'}
+          </MagneticButton>
+        ) : (
+          <MagneticButton className="secondary" onClick={pause}>
+            Pause
+          </MagneticButton>
+        )}
+        <MagneticButton className="secondary" onClick={skip}>
+          Skip {kind === 'work' ? 'to break' : 'to focus'}
+        </MagneticButton>
       </div>
 
       <div className="focus-settings glass">
@@ -148,3 +160,4 @@ export function Focus({ online }) {
     </div>
   );
 }
+

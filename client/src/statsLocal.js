@@ -77,3 +77,48 @@ export function computeStatsFromSnapshot(snap, days = 182) {
     courseTimeSplit
   };
 }
+
+export function computeDashboardFromSnapshot(snap) {
+  const flashcards = snap.flashcards || [];
+  const reviewLogs = snap.reviewLogs || [];
+  const courses = snap.courses || [];
+  const topics = snap.topics || [];
+
+  const todayStr = new Date().toISOString().slice(0, 10);
+  const reviewsToday = reviewLogs.filter((r) => r.reviewed_at.slice(0, 10) === todayStr).length;
+
+  const totalCards = flashcards.length;
+
+  const now = new Date();
+  const tomorrowLocal = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  const dueToday = flashcards.filter((f) => new Date(f.due_date.replace(' ', 'T')) <= tomorrowLocal).length;
+
+  const stats = computeStatsFromSnapshot(snap);
+  const streak = stats.streak.current;
+
+  const coursesData = courses.map((c) => {
+    const courseTopics = topics.filter((t) => t.course_id === c.id);
+    const courseTopicIds = new Set(courseTopics.map((t) => t.id));
+    const courseCards = flashcards.filter((f) => courseTopicIds.has(f.topic_id));
+    const total = courseCards.length;
+    const mastered = courseCards.filter((f) => f.repetitions >= 3 && f.interval >= 21).length;
+    const due = courseCards.filter((f) => new Date(f.due_date.replace(' ', 'T')) <= now).length;
+    return {
+      id: c.id,
+      name: c.name,
+      code: c.code,
+      total,
+      mastered,
+      due
+    };
+  });
+
+  return {
+    dueToday,
+    streak,
+    courses: coursesData,
+    totalCards,
+    reviewsToday
+  };
+}
+
