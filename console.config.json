@@ -1,0 +1,15 @@
+{
+  "projectName": "StudyFlash",
+  "entries": [
+    { "triggers": ["start development server", "start studyflash", "run locally"],
+      "type": "command",
+      "action": "start \"StudyFlash API Server\" cmd /k \"cd /d %cd%\\server && npm start\" && cd /d %cd%\\client && npm run dev",
+      "requires": ["server/node_modules", "client/node_modules"],
+      "requiresMessage": "Dependencies haven't been installed yet. Double-click \"Play StudyFlash.bat\" once — it runs npm install in both server/ and client/ on first use — then ask me to start it again." },
+    { "triggers": ["run tests", "test project"], "type": "answer", "response": "Neither server/package.json nor client/package.json defines a \"test\" script — there's no test suite configured yet." },
+    { "triggers": ["build project", "production build"], "type": "command", "action": "cd /d %cd%\\client && npm run build" },
+    { "triggers": ["git status", "show changes"], "type": "command", "action": "git status --short" },
+    { "triggers": ["deploy", "push live", "publish changes"], "type": "command", "action": "git push", "risky": true },
+    { "triggers": ["what is the stack", "describe project"], "type": "answer", "response": "A full-stack React, Node and SQLite study tool with offline synchronization. \"Start locally\" opens the API server (server/) in its own window and runs the client dev server (client/) in this one — same two-process pattern as Play StudyFlash.bat." }
+  ]
+}

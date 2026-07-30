@@ -10,3 +10,6 @@ UPGRADE_PROMPT.md
 *.timestamp-*.mjs
 UNIVERSAL_CONTEXT.md
 
+
+# Local Project Console chat memory (not for git)
+.console/
